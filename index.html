@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart of the Glade System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600&family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: Rajdhani, sans-serif;
+  background: radial-gradient(circle at top, #0b1b2a, #02030a);
+  color: #d7fff6;
+}
+
+:root {
+  --cyan: #00ffd5;
+  --yellow: #ffe680;
+}
+
+/* ===== BOOT ===== */
+#boot {
+  position: fixed;
+  inset: 0;
+  background: #02030a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Orbitron;
+  z-index: 9999;
+}
+
+#boot h1 {
+  color: var(--cyan);
+  letter-spacing: 4px;
+}
+
+#bootText {
+  margin-top: 10px;
+  color: var(--yellow);
+}
+
+/* ===== MAIN ===== */
+#main {
+  display: none;
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  font-family: Orbitron;
+  color: var(--cyan);
+  font-size: 28px;
+  text-shadow: 0 0 10px rgba(0,255,220,0.2);
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.tab {
+  border: 1px solid rgba(0,255,220,0.4);
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.tab:hover {
+  color: var(--yellow);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  display: none;
+  max-width: 950px;
+  margin: auto;
+}
+
+.active {
+  display: block;
+}
+
+/* ===== BOX ===== */
+.box {
+  border: 1px solid rgba(0,255,220,0.25);
+  background: rgba(0,255,220,0.05);
+  padding: 18px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+/* ===== PROFILE BIG PANEL ===== */
+.profile {
+  border-left: 3px solid var(--yellow);
+  padding: 22px;
+}
+
+.quirk {
+  margin: 6px 0;
+  padding-left: 10px;
+  border-left: 2px solid rgba(255,230,120,0.25);
+}
+
+/* ===== CARDS ===== */
+.card {
+  border-left: 2px solid var(--cyan);
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card:hover {
+  color: var(--yellow);
+  transform: translateX(5px);
+}
+
+/* ===== AFFINITY ===== */
+.bar {
+  height: 6px;
+  background: #111;
+  margin-top: 6px;
+  border-radius: 4px;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: var(--yellow);
+  transition: 0.4s;
+}
+
+/* ===== DIALOGUE ===== */
+#dialogue {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 600px;
+  background: rgba(0,0,0,0.9);
+  border: 1px solid var(--cyan);
+  padding: 10px;
+  display: none;
+  cursor: pointer;
+}
+
+#speaker {
+  font-family: Orbitron;
+  color: var(--yellow);
+}
+
+/* ===== SYSTEM EVENT ===== */
+#event {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: rgba(0,0,0,0.85);
+  border: 1px solid var(--yellow);
+  padding: 10px;
+  font-family: Orbitron;
+  display: none;
+  color: var(--yellow);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BOOT -->
+<div id="boot">
+  <h1>HEART OF THE GLADE SYSTEM</h1>
+  <div id="bootText">INITIALIZING CORE...</div>
+</div>
+
+<div id="event"></div>
+
+<!-- MAIN -->
+<div id="main">
+
+<div class="title">HEART OF THE GLADE SYSTEM</div>
+
+<div class="tabs">
+  <div class="tab" onclick="show('profile')">PROFILE</div>
+  <div class="tab" onclick="show('missions')">MISSIONS</div>
+  <div class="tab" onclick="show('lobby')">LOBBY PLAYERS</div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="section active">
+
+  <div class="box profile" onclick="react('SYSTEM','Profile accessed')">
+
+    <h2>DEKU_PLAYER</h2>
+
+    <div class="quirk">One For All</div>
+    <div class="quirk">Blackwhip</div>
+    <div class="quirk">Float</div>
+    <div class="quirk">Danger Sense</div>
+
+    <p style="color:var(--yellow);margin-top:10px;">
+      SYSTEM STATUS: ACTIVE / EVOLVING
+    </p>
+
+  </div>
+
+</div>
+
+<!-- MISSIONS -->
+<div id="missions" class="section">
+
+  <div class="box">
+    <h2>LIVE MISSIONS</h2>
+
+    <div class="card" onclick="mission(this,'Sync Hero Network')">
+      Sync Hero Network
+      <div class="bar"><div class="fill"></div></div>
+    </div>
+
+    <div class="card" onclick="mission(this,'Investigate Signal')">
+      Investigate Signal
+      <div class="bar"><div class="fill"></div></div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- LOBBY -->
+<div id="lobby" class="section">
+
+  <div class="box">
+
+    <h2>LOBBY PLAYERS</h2>
+
+    <div class="card" onclick="talk('DYNAMIGHT','Tch. Don’t slow me down.')">
+      💥 Dynamight <div class="bar"><div class="fill" id="bakugo"></div></div>
+    </div>
+
+    <div class="card" onclick="talk('SHOTO','Stay balanced.')">
+      ❄️🔥 Shoto <div class="bar"><div class="fill" id="shoto"></div></div>
+    </div>
+
+    <div class="card" onclick="talk('RED RIOT','I’ve got your back!')">
+      ⚙️ Red Riot <div class="bar"><div class="fill" id="kirishima"></div></div>
+    </div>
+
+    <div class="card" onclick="talk('CHARGEZUMA','I might explode bro 😭')">
+      ⚡ Chargezuma <div class="bar"><div class="fill" id="kaminari"></div></div>
+    </div>
+
+    <div class="card" onclick="talk('CELLULINK','All secured.')">
+      📦 Cellulink <div class="bar"><div class="fill" id="sero"></div></div>
+    </div>
+
+    <div class="card" onclick="talk('ALIEN QUEEN','Let’s have fun 💗')">
+      💗 Alien Queen <div class="bar"><div class="fill" id="mina"></div></div>
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+<!-- DIALOGUE -->
+<div id="dialogue">
+  <div id="speaker"></div>
+  <div id="text"></div>
+</div>
+
+<script>
+
+/* ===== AFFINITY SYSTEM ===== */
+let affinity = JSON.parse(localStorage.getItem("affinity") || "{}");
+
+function get(n){ return affinity[n] || 0; }
+
+function set(n,v){
+  affinity[n] = Math.min(100,v);
+  localStorage.setItem("affinity",JSON.stringify(affinity));
+  updateBars();
+}
+
+/* ===== UPDATE BARS ===== */
+function updateBars(){
+  ["BAKUGO","SHOTO","KIRISHIMA","KAMINARI","SERO","MINA"].forEach(p=>{
+    let el=document.getElementById(p.toLowerCase());
+    if(el) el.style.width = get(p)+"%";
+  });
+}
+
+/* ===== MISSIONS ===== */
+function mission(el,name){
+  let fill=el.querySelector(".fill");
+  let w=0;
+
+  let int=setInterval(()=>{
+    w+=5;
+    fill.style.width=w+"%";
+
+    if(w>=100){
+      clearInterval(int);
+      eventMsg(name+" COMPLETE");
+    }
+  },80);
+}
+
+/* ===== LOBBY INTERACTION ===== */
+function talk(name,msg){
+  const d=document.getElementById("dialogue");
+  d.style.display="block";
+  document.getElementById("speaker").innerText=name;
+  document.getElementById("text").innerText=msg;
+  d.onclick=()=>d.style.display="none";
+}
+
+/* ===== SYSTEM EVENT ===== */
+function eventMsg(t){
+  const e=document.getElementById("event");
+  e.innerText="SYSTEM: "+t;
+  e.style.display="block";
+  setTimeout(()=>e.style.display="none",2500);
+}
+
+/* ===== NAV ===== */
+function show(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* ===== BOOT ===== */
+const boot=["INITIALIZING","SYNCING WORLD","LOADING LOBBY","WELCOME DEKU_PLAYER"];
+let i=0;
+
+const b=setInterval(()=>{
+  document.getElementById("bootText").innerText=boot[i];
+  i++;
+  if(i>=boot.length){
+    clearInterval(b);
+    document.getElementById("boot").style.display="none";
+    document.getElementById("main").style.display="block";
+    eventMsg("SYSTEM ONLINE");
+  }
+},700);
+
+</script>
+
+</body>
+</html>
